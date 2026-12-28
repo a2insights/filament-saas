@@ -38,42 +38,6 @@ return [
                 'label' => 'Active',
             ],
         ],
-        'whatsapp_chat' => [
-            'title' => 'WhatsApp Chat',
-            'subtitle' => 'Enable WhatsApp chat widget on the site.',
-            'active' => [
-                'label' => 'Active',
-            ],
-            'attendants' => [
-                'title' => 'Attendants',
-                'avatar' => [
-                    'label' => 'Avatar',
-                ],
-                'icon' => [
-                    'label' => 'Icon',
-                ],
-                'active' => [
-                    'label' => 'Active',
-                ],
-                'name' => [
-                    'label' => 'Name',
-                    'help_text' => 'Name of attendant.',
-                ],
-                'label' => [
-                    'label' => 'Label',
-                    'help_text' => 'Label that will be displayed in the chat.',
-                ],
-                'phone' => [
-                    'label' => 'Phone',
-                ],
-            ],
-            'header' => [
-                'label' => 'Header',
-            ],
-            'footer' => [
-                'label' => 'Footer',
-            ],
-        ],
         'user' => [
             'title' => 'User',
             'subtitle' => 'Features related to users.',

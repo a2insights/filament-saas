@@ -45,42 +45,6 @@ return [
                 'label' => 'Ativo',
             ],
         ],
-        'whatsapp_chat' => [
-            'title' => 'WhatsApp Chat',
-            'subtitle' => 'Habilitar widget de chat do WhatsApp no site.',
-            'active' => [
-                'label' => 'Ativo',
-            ],
-            'attendants' => [
-                'title' => 'Atendentes',
-                'avatar' => [
-                    'label' => 'Avatar',
-                ],
-                'icon' => [
-                    'label' => 'Icone',
-                ],
-                'active' => [
-                    'label' => 'Ativo',
-                ],
-                'name' => [
-                    'label' => 'Nome',
-                    'help_text' => 'Nome do atendente.',
-                ],
-                'label' => [
-                    'label' => 'Label',
-                    'help_text' => 'Descricao do atendente.',
-                ],
-                'phone' => [
-                    'label' => 'Telefone',
-                ],
-            ],
-            'header' => [
-                'label' => 'Cabeçalho',
-            ],
-            'footer' => [
-                'label' => 'Rodapé',
-            ],
-        ],
         'user' => [
             'title' => 'Usuário',
             'subtitle' => 'Habilite ou desabilite funcionalidades do usuário.',

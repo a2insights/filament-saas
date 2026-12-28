@@ -2,12 +2,15 @@
 
 namespace A2Insights\FilamentSaas\User\Filament\Pages;
 
+use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\HasHeaderSaveAction;
 use A2Insights\FilamentSaas\User\Filament\UserResource;
 use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 
 class EditUser extends EditRecord
 {
+    use HasHeaderSaveAction;
+
     protected static string $resource = UserResource::class;
 
     // TODO: PR for upgrade Oimpersonate plugin

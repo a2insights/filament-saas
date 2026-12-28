@@ -1,12 +1,12 @@
 @php
-    $name = (string) $this->getWidgetConfig('name', config('app.name', 'Application'));
-    $version = $this->getWidgetConfig('version');
-    $description = $this->getWidgetConfig('description');
-    $icon = (string) ($this->getWidgetConfig('icon') ?: 'heroicon-o-sparkles');
-    $docsLabel = (string) ($this->getWidgetConfig('docs_label') ?: __('filament-saas::default.dashboard.app_info.docs'));
-    $docsUrl = $this->getWidgetConfig('docs_url');
-    $supportLabel = (string) ($this->getWidgetConfig('support_label') ?: __('filament-saas::default.dashboard.app_info.support'));
-    $supportUrl = $this->getWidgetConfig('support_url');
+    $name = (string) ($this->name ?? $this->getWidgetConfig('name', config('app.name', 'Application')));
+    $version = $this->version ?? $this->getWidgetConfig('version');
+    $description = $this->description ?? $this->getWidgetConfig('description');
+    $icon = (string) ($this->icon ?? ($this->getWidgetConfig('icon') ?: 'heroicon-o-sparkles'));
+    $docsLabel = (string) ($this->docsLabel ?? ($this->getWidgetConfig('docs_label') ?: __('filament-saas::default.dashboard.app_info.docs')));
+    $docsUrl = $this->docsUrl ?? $this->getWidgetConfig('docs_url');
+    $supportLabel = (string) ($this->supportLabel ?? ($this->getWidgetConfig('support_label') ?: __('filament-saas::default.dashboard.app_info.support')));
+    $supportUrl = $this->supportUrl ?? $this->getWidgetConfig('support_url');
 @endphp
 
 <x-filament-widgets::widget class="fi-app-info-widget">

@@ -2,26 +2,20 @@
 
 namespace A2Insights\FilamentSaas\Features\Filament\Pages;
 
+use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\HasHeaderSaveAction;
 use A2Insights\FilamentSaas\Features\Features;
 use A2Insights\FilamentSaas\Settings\reCAPTCHASettings;
-use A2Insights\FilamentSaas\Settings\WhatsappChatSettings;
 use BackedEnum;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
-use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Icetalker\FilamentPicker\Forms\Components\Picker;
 use Illuminate\Support\Facades\App;
-use libphonenumber\PhoneNumberType;
-use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
 
 class FeaturesPage extends SettingsPage
 {
+    use HasHeaderSaveAction;
     use HasPageShield;
 
     protected static string $settings = Features::class;
@@ -60,14 +54,9 @@ class FeaturesPage extends SettingsPage
         return App::make(reCAPTCHASettings::class);
     }
 
-    private function whatsappChat()
-    {
-        return App::make(WhatsappChatSettings::class);
-    }
-
     protected function afterSave(): void
     {
-        $data = $this->form->getState();
+        // $data = $this->form->getState();
 
         // if ($data['recaptcha']) {
         //     $recaptchaSettings = $this->recaptcha();
@@ -76,15 +65,6 @@ class FeaturesPage extends SettingsPage
 
         //     $recaptchaSettings->save();
         // }
-
-        if ($data['whatsapp_chat']) {
-            $whatsappChatSettings = $this->whatsappChat();
-            $whatsappChatSettings->attendants = $data['whatsapp_chat-attendants'];
-            $whatsappChatSettings->header = $data['whatsapp_chat-header'];
-            $whatsappChatSettings->footer = $data['whatsapp_chat-footer'];
-
-            $whatsappChatSettings->save();
-        }
 
         cache()->forget('filament-saas.features');
         cache()->forget('filament-saas.settings');
@@ -97,11 +77,6 @@ class FeaturesPage extends SettingsPage
         // $recaptchaSettings = $this->recaptcha();
         // $data['recaptcha-site_key'] = $recaptchaSettings->site_key;
         // $data['recaptcha-secret_key'] = $recaptchaSettings->secret_key;
-
-        $whatsappChatSettings = $this->whatsappChat();
-        $data['whatsapp_chat-attendants'] = $whatsappChatSettings->attendants;
-        $data['whatsapp_chat-header'] = $whatsappChatSettings->header;
-        $data['whatsapp_chat-footer'] = $whatsappChatSettings->footer;
 
         return $data;
     }
@@ -166,87 +141,6 @@ class FeaturesPage extends SettingsPage
                     //     ->required(fn($state, callable $get) => $get('recaptcha'))
                     //     ->visible(fn($state, callable $get) => $get('recaptcha'))
                     //     ->hint('You can set reCAPTCHA secret key to your site.'),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.features.whatsapp_chat.title'))
-                ->description(__('filament-saas::default.features.whatsapp_chat.subtitle'))
-                ->schema([
-                    Toggle::make('whatsapp_chat')
-                        ->label(__('filament-saas::default.features.whatsapp_chat.active.label'))
-                        ->reactive(),
-                    Group::make()
-                        ->schema([
-                            TextInput::make('whatsapp_chat-header')
-                                ->label(__('filament-saas::default.features.whatsapp_chat.header.label'))
-                                ->maxLength(200)
-                                ->required()
-                                ->columnSpan(4),
-                            TextInput::make('whatsapp_chat-footer')
-                                ->label(__('filament-saas::default.features.whatsapp_chat.footer.label'))
-                                ->maxLength(100)
-                                ->columnSpan(4),
-                        ])
-                        ->visible(fn ($state, callable $get) => $get('whatsapp_chat'))
-                        ->columns(8),
-                    Repeater::make('whatsapp_chat-attendants')
-                        ->label(__('filament-saas::default.features.whatsapp_chat.attendants.title'))
-                        ->schema([
-                            FileUpload::make('avatar.src')
-                                ->label(__('filament-saas::default.features.whatsapp_chat.attendants.avatar.label'))
-                                ->avatar()
-                                ->disk('public')
-                                ->image()
-                                ->directory('images-attendants')
-                                ->columns(1),
-                            Group::make()
-                                ->schema([
-                                    Group::make()
-                                        ->schema([
-                                            TextInput::make('name')
-                                                ->label(__('filament-saas::default.features.whatsapp_chat.attendants.name.label'))
-                                                ->required()
-                                                ->maxLength(30)
-                                                ->columnSpan(7),
-                                            Toggle::make('active')
-                                                ->label(__('filament-saas::default.features.whatsapp_chat.attendants.active.label'))
-                                                ->default(true)
-                                                ->inline(false)
-                                                ->columnSpan(1),
-                                        ])
-                                        ->columns(8),
-                                    Group::make()
-                                        ->schema([
-                                            TextInput::make('label')
-                                                ->label(__('filament-saas::default.features.whatsapp_chat.attendants.label.label'))
-                                                ->required()
-                                                ->maxLength(20)
-                                                ->columnSpan(3),
-                                            PhoneInput::make('number')
-                                                ->label(__('filament-saas::default.features.whatsapp_chat.attendants.phone.label'))
-                                                ->initialCountry('BR')
-                                                ->validateFor(
-                                                    lenient: true,
-                                                    type: PhoneNumberType::MOBILE,
-                                                )
-                                                ->columnSpan(2),
-                                        ])
-                                        ->columns(5),
-                                ])
-                                ->columnSpan(6),
-                            // TODO: icetalker/filament-picke
-                            // Picker::make('avatar.icon')
-                            //     ->label(__('filament-saas::default.features.whatsapp_chat.attendants.icon.label'))
-                            //     ->options(fn (): array => collect(array_fill(1, 30, null))->mapWithKeys(fn ($value, $key) => ["/img/avatars/avatar-$key.svg" => ''])->toArray())
-                            //     ->imageSize(50)
-                            //     ->images(fn (): array => collect(array_fill(1, 30, null))->mapWithKeys(fn ($value, $key) => ["/img/avatars/avatar-$key.svg" => "/img/avatars/avatar-$key.svg"])
-                            //         ->toArray())
-                            //     ->columnSpanFull(),
-                        ])
-                        ->visible(fn ($state, callable $get) => $get('whatsapp_chat'))
-                        ->collapsed()
-                        ->defaultItems(2)
-                        ->columns(7),
                 ])
                 ->collapsed()
                 ->columns(1),

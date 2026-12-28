@@ -6,6 +6,7 @@ use A2Insights\FilamentSaas\Enhancements\Filament\Actions\CascadeDeleteAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Actions\ExportRecordJsonAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Actions\FullWidthAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Actions\RecordNavigatorAction;
+use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\HasHeaderSaveAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\ParsesDashboardFilters;
 use A2Insights\FilamentSaas\Enhancements\Filament\Forms\Components\PeriodoPicker;
 use A2Insights\FilamentSaas\Enhancements\Filament\Forms\Components\PrimaryColorPicker;
@@ -25,6 +26,7 @@ use A2Insights\FilamentSaas\Enhancements\Support\SafeBladeCompiler;
 use A2Insights\FilamentSaas\User\Filament\Pages\EditProfile;
 use A2Insights\FilamentSaas\User\UserPreferences;
 use Filament\Actions\Action;
+use Filament\Pages\SettingsPage;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Size;
 use Filament\Support\Enums\Width;
@@ -110,6 +112,55 @@ it('styles form actions according to accessibility standards', function () {
         ->and($cancel->getColor())->toBe('danger')
         ->and($cancel->getSize())->toBe(Size::Large)
         ->and($custom->getColor())->toBeNull();
+});
+
+it('attaches reactive dirty-state tracking to header save actions and removes duplicate bottom save', function () {
+    $page = new class extends SettingsPage
+    {
+        use HasHeaderSaveAction;
+
+        protected ?bool $hasUnsavedDataChangesAlert = false;
+
+        public function getSaveFormAction(): Action
+        {
+            return Action::make('save')
+                ->label('Save changes')
+                ->color('success')
+                ->keyBindings(['mod+s']);
+        }
+
+        public function exposedHeaderActions(): array
+        {
+            return $this->getHeaderActions();
+        }
+
+        public function triggerRemember(): void
+        {
+            $this->rememberData();
+        }
+    };
+
+    $headerActions = $page->exposedHeaderActions();
+    $formActions = $page->getFormActions();
+
+    expect($headerActions)->toHaveCount(1)
+        ->and($headerActions[0]->getName())->toBe('headerSave')
+        ->and($headerActions[0]->getLabel())->toBe('Save changes')
+        ->and($headerActions[0]->getColor())->toBe('success')
+        ->and($headerActions[0]->getKeyBindings())->toBe(['mod+s'])
+        ->and($headerActions[0]->getExtraAttributes())->toHaveKeys(['x-data', 'x-bind:disabled', 'x-bind:aria-disabled', 'x-bind:class'])
+        ->and($headerActions[0]->getExtraAttributes()['x-data'])->toContain('permanentlyDisabled: false')
+        ->and($headerActions[0]->getExtraAttributes()['x-bind:disabled'])->toBe('permanentlyDisabled || ! isDirty')
+        ->and($formActions)->toBeEmpty();
+
+    expect($page->saveActionVersion)->toBe(0);
+    $page->triggerRemember();
+    expect($page->saveActionVersion)->toBe(1);
+
+    $disabledAction = HasHeaderSaveAction::applyDirtyStateToSaveAction(
+        Action::make('save')->disabled(),
+    );
+    expect($disabledAction->getExtraAttributes()['x-data'])->toContain('permanentlyDisabled: true');
 });
 
 it('renders related resource link safely', function () {

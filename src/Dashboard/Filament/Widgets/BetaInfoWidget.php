@@ -20,6 +20,24 @@ class BetaInfoWidget extends Widget implements ConfigurableWidget
 
     protected int | string | array $columnSpan = 'full';
 
+    public ?string $title = null;
+
+    public ?string $version = null;
+
+    public ?string $description = null;
+
+    public ?string $icon = null;
+
+    public ?bool $showActiveBadge = null;
+
+    public ?string $activeBadgeLabel = null;
+
+    public ?bool $showButton = null;
+
+    public ?string $linkText = null;
+
+    public ?string $linkUrl = null;
+
     protected string $view = 'filament-saas::dashboard.widgets.beta-info-widget';
 
     public static function canView(): bool

@@ -1,13 +1,13 @@
 @php
-    $title = (string) $this->getWidgetConfig('title', __('filament-saas::default.dashboard.beta_info.default_title', ['app' => config('app.name', 'App')]));
-    $version = $this->getWidgetConfig('version');
-    $description = (string) $this->getWidgetConfig('description', __('filament-saas::default.dashboard.beta_info.default_description'));
-    $icon = (string) ($this->getWidgetConfig('icon') ?: 'heroicon-o-rocket-launch');
-    $showActiveBadge = (bool) $this->getWidgetConfig('show_active_badge', true);
-    $activeBadgeLabel = (string) ($this->getWidgetConfig('active_badge_label') ?: __('filament-saas::default.dashboard.beta_info.active'));
-    $showButton = (bool) $this->getWidgetConfig('show_button', true);
-    $linkText = (string) ($this->getWidgetConfig('link_text') ?: __('filament-saas::default.dashboard.beta_info.default_link_text'));
-    $linkUrl = $this->getWidgetConfig('link_url');
+    $title = (string) ($this->title ?? $this->getWidgetConfig('title', __('filament-saas::default.dashboard.beta_info.default_title', ['app' => config('app.name', 'App')])));
+    $version = $this->version ?? $this->getWidgetConfig('version');
+    $description = (string) ($this->description ?? $this->getWidgetConfig('description', __('filament-saas::default.dashboard.beta_info.default_description')));
+    $icon = (string) ($this->icon ?? ($this->getWidgetConfig('icon') ?: 'heroicon-o-rocket-launch'));
+    $showActiveBadge = (bool) ($this->showActiveBadge ?? $this->getWidgetConfig('show_active_badge', true));
+    $activeBadgeLabel = (string) ($this->activeBadgeLabel ?? ($this->getWidgetConfig('active_badge_label') ?: __('filament-saas::default.dashboard.beta_info.active')));
+    $showButton = (bool) ($this->showButton ?? $this->getWidgetConfig('show_button', true));
+    $linkText = (string) ($this->linkText ?? ($this->getWidgetConfig('link_text') ?: __('filament-saas::default.dashboard.beta_info.default_link_text')));
+    $linkUrl = $this->linkUrl ?? $this->getWidgetConfig('link_url');
 @endphp
 
 <x-filament-widgets::widget class="fi-beta-info-widget">

@@ -42,4 +42,15 @@ class Settings extends BaseSettings
     {
         return 'settings';
     }
+
+    public static function defaultRobots(): string
+    {
+        $path = __DIR__ . '/../../resources/assets/robots.default.txt';
+
+        if (is_file($path) && ($content = file_get_contents($path)) !== false) {
+            return trim($content);
+        }
+
+        return "User-agent: *\nDisallow: /admin\nDisallow: /sysadmin\nDisallow: /login\nDisallow: /register\n\nSitemap: /sitemap.xml";
+    }
 }

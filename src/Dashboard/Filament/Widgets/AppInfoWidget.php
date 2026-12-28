@@ -18,6 +18,22 @@ class AppInfoWidget extends Widget implements ConfigurableWidget
 
     protected static bool $isLazy = false;
 
+    public ?string $name = null;
+
+    public ?string $version = null;
+
+    public ?string $description = null;
+
+    public ?string $icon = null;
+
+    public ?string $docsLabel = null;
+
+    public ?string $docsUrl = null;
+
+    public ?string $supportLabel = null;
+
+    public ?string $supportUrl = null;
+
     protected string $view = 'filament-saas::dashboard.widgets.app-info-widget';
 
     public static function getHeading(): string

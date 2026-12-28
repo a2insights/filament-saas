@@ -2,6 +2,7 @@
 
 namespace A2Insights\FilamentSaas\Settings\Filament\Pages;
 
+use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\HasHeaderSaveAction;
 use A2Insights\FilamentSaas\FilamentSaas;
 use A2Insights\FilamentSaas\Settings\Actions\GenerateSitemap;
 use A2Insights\FilamentSaas\Settings\Actions\UpdateRobots;
@@ -22,6 +23,8 @@ use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +35,7 @@ use Symfony\Component\Intl\Timezones;
 
 class MainSettingsPage extends SettingsPage
 {
+    use HasHeaderSaveAction;
     use HasPageShield;
 
     protected static string $settings = Settings::class;
@@ -78,6 +82,10 @@ class MainSettingsPage extends SettingsPage
 
         $data['robots_allowed_domains'] = config('filament-saas.robots_allowed_domains');
 
+        if (blank($data['robots'] ?? null)) {
+            $data['robots'] = Settings::defaultRobots();
+        }
+
         return $data;
     }
 
@@ -122,175 +130,215 @@ class MainSettingsPage extends SettingsPage
         $timezones = collect(Timezones::getNames())->mapWithKeys(fn ($name, $code) => [$code => Str::title($name)])->toArray();
 
         return [
-            Section::make(__('filament-saas::default.settings.seo.title'))
-                ->description(__('filament-saas::default.settings.seo.subtitle'))
-                ->schema([
-                    TextInput::make('name')
-                        ->label(__('filament-saas::default.settings.seo.name.label')),
-                    TagsInput::make('keywords')
-                        ->label(__('filament-saas::default.settings.seo.keywords.label'))
-                        ->helperText(__('filament-saas::default.settings.seo.keywords.help_text'))
-                        ->suggestions([
-                            'tailwindcss',
-                            'alpinejs',
-                            'laravel',
-                            'livewire',
-                        ]),
-                    Textarea::make('description')
-                        ->label(__('filament-saas::default.settings.seo.description.label'))
-                        ->helperText(__('filament-saas::default.settings.seo.description.help_text'))
-                        ->rows(2),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.sitemap.title'))
-                ->description(__('filament-saas::default.settings.sitemap.subtitle'))
-                ->schema([
-                    Toggle::make('sitemap')
-                        ->label(__('filament-saas::default.settings.sitemap.active.label'))
-                        ->reactive()
-                        ->columnSpanFull(),
-                    Repeater::make('sitemap-pages')
-                        ->label(__('filament-saas::default.settings.sitemap.pages.title'))
+            Tabs::make('settings')
+                ->vertical()
+                ->contained(false)
+                ->persistTabInQueryString()
+                ->columnSpanFull()
+                ->tabs([
+                    Tab::make(__('filament-saas::default.settings.seo.title'))
+                        ->id('seo')
+                        ->icon('heroicon-o-magnifying-glass')
                         ->schema([
-                            Group::make()
+                            Section::make(__('filament-saas::default.settings.seo.title'))
+                                ->description(__('filament-saas::default.settings.seo.subtitle'))
                                 ->schema([
-                                    Select::make('path')
-                                        ->label(__('filament-saas::default.settings.sitemap.pages.page.label'))
-                                        ->searchable()
-                                        ->required()
-                                        ->options($this->guestPages())
-                                        ->columnSpan(1),
+                                    TextInput::make('name')
+                                        ->label(__('filament-saas::default.settings.seo.name.label')),
+                                    TagsInput::make('keywords')
+                                        ->label(__('filament-saas::default.settings.seo.keywords.label'))
+                                        ->helperText(__('filament-saas::default.settings.seo.keywords.help_text'))
+                                        ->suggestions([
+                                            'tailwindcss',
+                                            'alpinejs',
+                                            'laravel',
+                                            'livewire',
+                                        ]),
+                                    Textarea::make('description')
+                                        ->label(__('filament-saas::default.settings.seo.description.label'))
+                                        ->helperText(__('filament-saas::default.settings.seo.description.help_text'))
+                                        ->rows(2),
                                 ])
-                                ->columns(3),
-                        ])
-                        ->visible(fn ($state, callable $get) => $get('sitemap'))
-                        ->collapsed()
-                        ->columnSpanFull()
-                        ->defaultItems(2),
-                ])
-                ->collapsed()
-                ->columns(4),
-            Section::make(__('filament-saas::default.settings.robots.title'))
-                ->description(__('filament-saas::default.settings.robots.subtitle'))
-                ->schema([
-                    CodeEditor::make('robots')
-                        ->required()
-                        ->label(__('filament-saas::default.settings.robots.label')),
-                    TagsInput::make('robots_allowed_domains')
-                        ->label(__('filament-saas::default.settings.robots.allowed_domains.label'))
-                        ->helperText(__('filament-saas::default.settings.robots.allowed_domains.helper_text'))
-                        ->disabled(),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.style.title'))
-                ->description(__('filament-saas::default.settings.style.subtitle'))
-                ->schema([
-                    FileUpload::make('logo')
-                        ->label(__('filament-saas::default.settings.style.logo.label'))
-                        ->helperText(__('filament-saas::default.settings.style.logo.help_text'))
-                        ->disk('public')
-                        ->image()
-                        ->directory('images')
-                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                            return 'logo.' . $file->guessExtension();
-                        }),
-                    FileUpload::make('og')
-                        ->label(__('filament-saas::default.settings.style.og.label'))
-                        ->helperText(__('filament-saas::default.settings.style.og.help_text'))
-                        ->disk('public')
-                        ->image()
-                        ->directory('images')
-                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                            return 'og.' . $file->guessExtension();
-                        }),
-                    TextInput::make('logo_size')
-                        ->label(__('filament-saas::default.settings.style.logo_size.label'))
-                        ->helperText(__('filament-saas::default.settings.style.logo_size.help_text')),
-                    FileUpload::make('favicon')
-                        ->label(__('filament-saas::default.settings.style.favicon.label'))
-                        ->helperText(__('filament-saas::default.settings.style.favicon.help_text'))
-                        ->disk('public')
-                        ->image()
-                        ->directory('images')
-                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
-                            return 'favicon.' . $file->guessExtension();
-                        }),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.embed.title'))
-                ->description(__('filament-saas::default.settings.embed.subtitle'))
-                ->schema([
-                    CodeEditor::make('head')
-                        ->label(__('filament-saas::default.settings.embed.head.label'))
-                        ->helperText(__('filament-saas::default.settings.embed.head.help_text')),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.terms_and_privacy_policy.title'))
-                ->description(__('filament-saas::default.settings.terms_and_privacy_policy.subtitle'))
-                ->schema([
-                    Toggle::make('terms')
-                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.title'))
-                        ->reactive(),
-                    MarkdownEditor::make('terms-service')
-                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.terms.label'))
-                        ->fileAttachmentsDisk(config('filament.default_filesystem_disk'))
-                        // ->fileAttachmentsVisibility('public')
-                        ->visible(fn ($state, callable $get) => $get('terms')),
-                    MarkdownEditor::make('terms-privacy_policy')
-                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.privacy_policy.label'))
-                        ->fileAttachmentsDisk(config('filament.default_filesystem_disk'))
-                        // ->fileAttachmentsVisibility('public')
-                        ->visible(fn ($state, callable $get) => $get('terms')),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.security.title'))
-                ->description(__('filament-saas::default.settings.security.subtitle'))
-                ->schema([
-                    TagsInput::make('restrict_ips')
-                        ->label(__('filament-saas::default.settings.security.restrict_ips.label'))
-                        ->helperText(__('filament-saas::default.settings.security.restrict_ips.help_text'))
-                        ->suggestions([
-                            request()->ip(),
+                                ->columns(1),
                         ]),
-                    Select::make('restrict_users')
-                        ->label(__('filament-saas::default.settings.security.restrict_users.label'))
-                        ->helperText(__('filament-saas::default.settings.security.restrict_users.help_text'))
-                        ->multiple()
-                        ->searchable()
-                        ->options(fn () => FilamentSaas::getUserModel()::all()->pluck('name', 'id'))
-                        ->getSearchResultsUsing(fn (string $search) => FilamentSaas::getUserModel()::where('name', 'like', "%{$search}%")->limit(10)->pluck('name', 'id'))
-                        ->getOptionLabelUsing(fn ($value): ?string => FilamentSaas::getUserModel()::find($value)?->name),
-                ])
-                ->collapsed()
-                ->columns(1),
-            Section::make(__('filament-saas::default.settings.localization.title'))
-                ->description(__('filament-saas::default.settings.localization.subtitle'))
-                ->schema([
-                    Select::make('timezone')
-                        ->label(__('filament-saas::default.settings.localization.timezone.label'))
-                        ->helperText(__('filament-saas::default.settings.localization.timezone.help_text', ['time' => now()->format('Y-m-d H:i:s')]))
-                        ->options($timezones)
-                        ->searchable(),
-                    Select::make('locales')
-                        ->label(__('filament-saas::default.settings.localization.locales.label'))
-                        ->helperText(__('filament-saas::default.settings.localization.locales.help_text'))
-                        ->multiple()
-                        ->options($locales)
-                        ->searchable(),
-                    Select::make('locale')
-                        ->label(__('filament-saas::default.settings.localization.locale.label'))
-                        ->helperText(__('filament-saas::default.settings.localization.locale.help_text'))
-                        ->options(collect(app(Settings::class)->locales)->mapWithKeys(fn ($locale) => [$locale => Str::title(Locales::getName($locale))])->toArray())
-                        ->searchable()
-                        ->dehydrateStateUsing(fn ($state) => ! in_array($state, app(Settings::class)->locales) ? app(Settings::class)->locales[0] : $state),
-                ])
-                ->collapsed()
-                ->columns(1),
+                    Tab::make(__('filament-saas::default.settings.sitemap.title'))
+                        ->id('sitemap')
+                        ->icon('heroicon-o-map')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.sitemap.title'))
+                                ->description(__('filament-saas::default.settings.sitemap.subtitle'))
+                                ->schema([
+                                    Toggle::make('sitemap')
+                                        ->label(__('filament-saas::default.settings.sitemap.active.label'))
+                                        ->reactive()
+                                        ->columnSpanFull(),
+                                    Repeater::make('sitemap-pages')
+                                        ->label(__('filament-saas::default.settings.sitemap.pages.title'))
+                                        ->schema([
+                                            Group::make()
+                                                ->schema([
+                                                    Select::make('path')
+                                                        ->label(__('filament-saas::default.settings.sitemap.pages.page.label'))
+                                                        ->searchable()
+                                                        ->required()
+                                                        ->options($this->guestPages())
+                                                        ->columnSpan(1),
+                                                ])
+                                                ->columns(3),
+                                        ])
+                                        ->visible(fn ($state, callable $get) => $get('sitemap'))
+                                        ->collapsed()
+                                        ->columnSpanFull()
+                                        ->defaultItems(2),
+                                ])
+                                ->columns(4),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.robots.title'))
+                        ->id('robots')
+                        ->icon('heroicon-o-cpu-chip')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.robots.title'))
+                                ->description(__('filament-saas::default.settings.robots.subtitle'))
+                                ->schema([
+                                    CodeEditor::make('robots')
+                                        ->required()
+                                        ->default(fn (): string => Settings::defaultRobots())
+                                        ->label(__('filament-saas::default.settings.robots.label')),
+                                    TagsInput::make('robots_allowed_domains')
+                                        ->label(__('filament-saas::default.settings.robots.allowed_domains.label'))
+                                        ->helperText(__('filament-saas::default.settings.robots.allowed_domains.helper_text'))
+                                        ->disabled(),
+                                ])
+                                ->columns(1),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.style.title'))
+                        ->id('style')
+                        ->icon('heroicon-o-paint-brush')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.style.title'))
+                                ->description(__('filament-saas::default.settings.style.subtitle'))
+                                ->schema([
+                                    FileUpload::make('logo')
+                                        ->label(__('filament-saas::default.settings.style.logo.label'))
+                                        ->helperText(__('filament-saas::default.settings.style.logo.help_text'))
+                                        ->disk('public')
+                                        ->image()
+                                        ->directory('images')
+                                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                            return 'logo.' . $file->guessExtension();
+                                        }),
+                                    FileUpload::make('og')
+                                        ->label(__('filament-saas::default.settings.style.og.label'))
+                                        ->helperText(__('filament-saas::default.settings.style.og.help_text'))
+                                        ->disk('public')
+                                        ->image()
+                                        ->directory('images')
+                                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                            return 'og.' . $file->guessExtension();
+                                        }),
+                                    TextInput::make('logo_size')
+                                        ->label(__('filament-saas::default.settings.style.logo_size.label'))
+                                        ->helperText(__('filament-saas::default.settings.style.logo_size.help_text')),
+                                    FileUpload::make('favicon')
+                                        ->label(__('filament-saas::default.settings.style.favicon.label'))
+                                        ->helperText(__('filament-saas::default.settings.style.favicon.help_text'))
+                                        ->disk('public')
+                                        ->image()
+                                        ->directory('images')
+                                        ->getUploadedFileNameForStorageUsing(function (TemporaryUploadedFile $file): string {
+                                            return 'favicon.' . $file->guessExtension();
+                                        }),
+                                ])
+                                ->columns(1),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.embed.title'))
+                        ->id('embed')
+                        ->icon('heroicon-o-code-bracket')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.embed.title'))
+                                ->description(__('filament-saas::default.settings.embed.subtitle'))
+                                ->schema([
+                                    CodeEditor::make('head')
+                                        ->label(__('filament-saas::default.settings.embed.head.label'))
+                                        ->helperText(__('filament-saas::default.settings.embed.head.help_text')),
+                                ])
+                                ->columns(1),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.terms_and_privacy_policy.title'))
+                        ->id('terms')
+                        ->icon('heroicon-o-document-text')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.terms_and_privacy_policy.title'))
+                                ->description(__('filament-saas::default.settings.terms_and_privacy_policy.subtitle'))
+                                ->schema([
+                                    Toggle::make('terms')
+                                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.title'))
+                                        ->reactive(),
+                                    MarkdownEditor::make('terms-service')
+                                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.terms.label'))
+                                        ->fileAttachmentsDisk(config('filament.default_filesystem_disk'))
+                                        // ->fileAttachmentsVisibility('public')
+                                        ->visible(fn ($state, callable $get) => $get('terms')),
+                                    MarkdownEditor::make('terms-privacy_policy')
+                                        ->label(__('filament-saas::default.settings.terms_and_privacy_policy.privacy_policy.label'))
+                                        ->fileAttachmentsDisk(config('filament.default_filesystem_disk'))
+                                        // ->fileAttachmentsVisibility('public')
+                                        ->visible(fn ($state, callable $get) => $get('terms')),
+                                ])
+                                ->columns(1),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.security.title'))
+                        ->id('security')
+                        ->icon('heroicon-o-shield-check')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.security.title'))
+                                ->description(__('filament-saas::default.settings.security.subtitle'))
+                                ->schema([
+                                    TagsInput::make('restrict_ips')
+                                        ->label(__('filament-saas::default.settings.security.restrict_ips.label'))
+                                        ->helperText(__('filament-saas::default.settings.security.restrict_ips.help_text'))
+                                        ->suggestions([
+                                            request()->ip(),
+                                        ]),
+                                    Select::make('restrict_users')
+                                        ->label(__('filament-saas::default.settings.security.restrict_users.label'))
+                                        ->helperText(__('filament-saas::default.settings.security.restrict_users.help_text'))
+                                        ->multiple()
+                                        ->searchable()
+                                        ->options(fn () => FilamentSaas::getUserModel()::all()->pluck('name', 'id'))
+                                        ->getSearchResultsUsing(fn (string $search) => FilamentSaas::getUserModel()::where('name', 'like', "%{$search}%")->limit(10)->pluck('name', 'id'))
+                                        ->getOptionLabelUsing(fn ($value): ?string => FilamentSaas::getUserModel()::find($value)?->name),
+                                ])
+                                ->columns(1),
+                        ]),
+                    Tab::make(__('filament-saas::default.settings.localization.title'))
+                        ->id('localization')
+                        ->icon('heroicon-o-globe-alt')
+                        ->schema([
+                            Section::make(__('filament-saas::default.settings.localization.title'))
+                                ->description(__('filament-saas::default.settings.localization.subtitle'))
+                                ->schema([
+                                    Select::make('timezone')
+                                        ->label(__('filament-saas::default.settings.localization.timezone.label'))
+                                        ->helperText(__('filament-saas::default.settings.localization.timezone.help_text', ['time' => now()->format('Y-m-d H:i:s')]))
+                                        ->options($timezones)
+                                        ->searchable(),
+                                    Select::make('locales')
+                                        ->label(__('filament-saas::default.settings.localization.locales.label'))
+                                        ->helperText(__('filament-saas::default.settings.localization.locales.help_text'))
+                                        ->multiple()
+                                        ->options($locales)
+                                        ->searchable(),
+                                    Select::make('locale')
+                                        ->label(__('filament-saas::default.settings.localization.locale.label'))
+                                        ->helperText(__('filament-saas::default.settings.localization.locale.help_text'))
+                                        ->options(collect(app(Settings::class)->locales)->mapWithKeys(fn ($locale) => [$locale => Str::title(Locales::getName($locale))])->toArray())
+                                        ->searchable()
+                                        ->dehydrateStateUsing(fn ($state) => ! in_array($state, app(Settings::class)->locales) ? app(Settings::class)->locales[0] : $state),
+                                ])
+                                ->columns(1),
+                        ]),
+                ]),
         ];
     }
 
