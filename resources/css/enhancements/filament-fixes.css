@@ -3,6 +3,79 @@
 :root {
     /* Needed by Filament's sidebar store (sidebar.js) so desktop isn't misdetected as mobile under Tailwind v4 */
     --breakpoint-lg: 64rem;
+
+    /*
+     * Bridge Filament v4/v5's --sidebar-collapsed-width to vitisstudio/filament-hover-sidebar's
+     * --collapsed-sidebar-width so the collapsed rail width and .fi-main-ctn offset stay in sync.
+     */
+    --collapsed-sidebar-width: var(--sidebar-collapsed-width, 4.5rem);
+}
+
+/* Sleek sidebar navigation scrollbar (hidden by default / when collapsed, thin & rounded on hover when open) */
+.fi-sidebar-nav {
+    overflow-y: auto;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(156 163 175 / 0.5) rgb(0 0 0 / 0.04);
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(156 163 175 / 0.5);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-track,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-track {
+    background: rgb(0 0 0 / 0.04);
+    border-radius: 6px;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover {
+    background: rgb(107 114 128 / 0.75);
+    background-clip: padding-box;
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover {
+    scrollbar-color: rgb(200 200 200 / 0.45) rgb(255 255 255 / 0.05);
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(200 200 200 / 0.45);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-track,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-track {
+    background: rgb(255 255 255 / 0.05);
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover {
+    background: rgb(230 230 230 / 0.75);
+    background-clip: padding-box;
 }
 
 /* DateRangePicker dark mode container & input fixes */
