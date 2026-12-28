@@ -8,6 +8,7 @@ use A2Insights\FilamentSaas\Enhancements\Filament\Actions\FullWidthAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Actions\RecordNavigatorAction;
 use A2Insights\FilamentSaas\Enhancements\Filament\Concerns\ParsesDashboardFilters;
 use A2Insights\FilamentSaas\Enhancements\Filament\Forms\Components\PeriodoPicker;
+use A2Insights\FilamentSaas\Enhancements\Filament\Forms\Components\PrimaryColorPicker;
 use A2Insights\FilamentSaas\Enhancements\Filament\Tables\Filters\ExactSearchFilter;
 use A2Insights\FilamentSaas\Enhancements\Http\Middleware\LogSlowRequests;
 use A2Insights\FilamentSaas\Enhancements\Listeners\AuthEventLogger;
@@ -24,6 +25,7 @@ use A2Insights\FilamentSaas\Enhancements\Support\SafeBladeCompiler;
 use A2Insights\FilamentSaas\User\Filament\Pages\EditProfile;
 use A2Insights\FilamentSaas\User\UserPreferences;
 use Filament\Actions\Action;
+use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Size;
 use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentAsset;
@@ -292,4 +294,28 @@ it('subscribes login and logout events in AuthEventLogger', function () {
         Login::class,
         Logout::class,
     ]);
+});
+
+it('builds primary color picker palette and resolves named and hex colors', function () {
+    $palette = PrimaryColorPicker::palette();
+
+    expect($palette)->toHaveKey('indigo')
+        ->and($palette)->toHaveKey('amber')
+        ->and($palette)->not->toHaveKey('gray')
+        ->and($palette)->not->toHaveKey('zinc')
+        ->and($palette)->not->toHaveKey('neutral')
+        ->and($palette)->not->toHaveKey('stone');
+
+    $field = PrimaryColorPicker::make('color')->exclude(['slate']);
+    expect($field->getColors())->not->toHaveKey('slate')
+        ->and($field->getColors())->toHaveKey('gray');
+
+    $custom = PrimaryColorPicker::make('color')->colors(['brand' => '#123456']);
+    expect($custom->getColors())->toBe(['brand' => '#123456'])
+        ->and(PrimaryColorPicker::swatchColor('#123456'))->toBe('#123456');
+
+    expect(PrimaryColorPicker::resolveColor('amber'))->toBe(Color::Amber)
+        ->and(PrimaryColorPicker::resolveColor('#3b82f6'))->toBe(Color::hex('#3b82f6'))
+        ->and(PrimaryColorPicker::resolveColor(null, Color::Emerald))->toBe(Color::Emerald)
+        ->and(PrimaryColorPicker::resolveColor('not-a-color', Color::Rose))->toBe(Color::Rose);
 });
