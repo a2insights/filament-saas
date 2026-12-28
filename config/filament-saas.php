@@ -41,6 +41,8 @@ return [
         'safe_remove_child' => true,
         'console_security_alert' => true,
         'filament_css_fixes' => true,
+        'sidebar_styles' => true,
+        'scrollbar_styles' => true,
 
         'page_behavior' => false,
         'action_button_style' => false,
@@ -91,5 +93,56 @@ return [
         'body' => 'Se alguem pediu para voce colar algo aqui, respire fundo e desconfie. Comandos no console podem roubar sua sessao, alterar dados ou executar acoes em seu nome. O console e uma bancada de ferramentas, nao uma caixa de entrada para receitas misteriosas.',
         'tip' => 'Dica pratica: feche o console e chame alguem do suporte antes de colar qualquer codigo.',
         'delays' => [250, 1200, 3500],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Dashboard & Widgets
+    |--------------------------------------------------------------------------
+    |
+    | Default configuration for reusable SaaS dashboard widgets and per-widget
+    | runtime customization.
+    |
+    */
+    'dashboard' => [
+        'app_info' => [
+            'name' => null, // Defaults to config('app.name')
+            'version' => null,
+            'description' => null,
+            'icon' => 'heroicon-o-sparkles',
+            'docs_label' => null,
+            'docs_url' => null,
+            'support_label' => null,
+            'support_url' => null,
+        ],
+
+        'beta_info' => [
+            'enabled' => false,
+            'title' => null,
+            'version' => null,
+            'description' => null,
+            'sub_description' => null,
+            'icon' => 'heroicon-o-rocket-launch',
+            'show_active_badge' => true,
+            'active_badge_label' => null,
+            'show_button' => true,
+            'link_text' => null,
+            'link_url' => null,
+        ],
+
+        'heatmap' => [
+            'table' => 'activity_log',
+            'tenant_user_model' => null,
+            'color_scheme' => 'github', // github | ocean | amethyst | amber
+            'show_user' => true,
+            'show_legend' => true,
+        ],
+
+        'widget_config' => [
+            'table' => null, // Defaults to spatie settings table ('settings')
+            'group' => 'widgets',
+            'connection' => null, // Defaults to active DB connection (tenant-aware)
+            'admin_roles' => ['admin', 'super_admin'],
+        ],
     ],
 ];

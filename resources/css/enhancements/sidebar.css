@@ -1,0 +1,95 @@
+/* ========================================================================== */
+/* === FILAMENT SAAS — SIDEBAR & SUB-NAVIGATION STYLES & COMPATIBILITY ====== */
+/* ========================================================================== */
+
+:root {
+    /* Needed by Filament's sidebar store (sidebar.js) so desktop isn't misdetected as mobile under Tailwind v4 */
+    --breakpoint-lg: 64rem;
+
+    /*
+     * Compatibility for hover-sidebar plugins (e.g. vitisstudio/filament-hover-sidebar)
+     * that reference --collapsed-sidebar-width while Filament v4+/v5+ defines --sidebar-collapsed-width.
+     */
+    --collapsed-sidebar-width: var(--sidebar-collapsed-width, 4.5rem);
+}
+
+/* Ensure sidebar nav keeps internal scrolling even under custom zoom levels */
+.fi-sidebar-nav {
+    flex: 1 1 0%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* Reveal thin rounded scrollbar on hover only when sidebar is open (or non-collapsible) */
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(156 163 175 / 0.5) rgb(0 0 0 / 0.04);
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(156 163 175 / 0.5);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-track,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-track {
+    background: rgb(0 0 0 / 0.04);
+    border-radius: 9999px;
+}
+
+body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover,
+.fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover {
+    background: rgb(107 114 128 / 0.75);
+    background-clip: padding-box;
+}
+
+/* Dark mode sidebar hover scrollbar */
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover {
+    scrollbar-color: rgb(200 200 200 / 0.45) rgb(255 255 255 / 0.05);
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(200 200 200 / 0.45);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-track,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-track {
+    background: rgb(255 255 255 / 0.05);
+}
+
+:root.dark body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover,
+:root.dark .fi-sidebar.fi-sidebar-open .fi-sidebar-nav:hover::-webkit-scrollbar-thumb:hover {
+    background: rgb(230 230 230 / 0.75);
+    background-clip: padding-box;
+}
+
+/* Sticky sub-navigation sidebar with subtle scrolling when tall */
+@media (min-width: 64rem) {
+    .fi-page-sub-navigation-sidebar-ctn {
+        position: sticky;
+        top: 5rem;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}

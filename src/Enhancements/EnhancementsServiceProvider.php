@@ -118,6 +118,14 @@ class EnhancementsServiceProvider extends ServiceProvider
             $assets[] = Css::make('filament-saas-filament-fixes', "{$cssDir}/filament-fixes.css");
         }
 
+        if ($this->isEnabled('scrollbar_styles')) {
+            $assets[] = Css::make('filament-saas-scrollbars', "{$cssDir}/scrollbars.css");
+        }
+
+        if ($this->isEnabled('sidebar_styles')) {
+            $assets[] = Css::make('filament-saas-sidebar', "{$cssDir}/sidebar.css");
+        }
+
         if ($this->isEnabled('table_filters_state')) {
             $assets[] = Js::make('filament-saas-table-filters-state', "{$jsDir}/table-filters-state.js");
         }

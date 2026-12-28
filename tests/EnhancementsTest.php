@@ -45,6 +45,8 @@ it('registers enhancement assets when enabled in config', function () {
         'filament-saas-table-highlight',
         'filament-saas-table-density',
         'filament-saas-filament-fixes',
+        'filament-saas-scrollbars',
+        'filament-saas-sidebar',
     )
         ->and($scriptIds)->toContain(
             'filament-saas-table-highlight',

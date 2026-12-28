@@ -1,0 +1,49 @@
+/* ========================================================================== */
+/* === FILAMENT SAAS — UNIFIED SLEEK SCROLLBARS (LIGHT & DARK MODE) ========= */
+/* ========================================================================== */
+
+:root {
+    --fi-saas-scrollbar-size: 8px;
+    --fi-saas-scrollbar-track: rgb(0 0 0 / 0.04);
+    --fi-saas-scrollbar-thumb: rgb(156 163 175 / 0.45);
+    --fi-saas-scrollbar-thumb-hover: rgb(107 114 128 / 0.75);
+}
+
+:root.dark {
+    --fi-saas-scrollbar-track: rgb(255 255 255 / 0.05);
+    --fi-saas-scrollbar-thumb: rgb(156 163 175 / 0.35);
+    --fi-saas-scrollbar-thumb-hover: rgb(209 213 219 / 0.65);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fi-saas-scrollbar-thumb) var(--fi-saas-scrollbar-track);
+}
+
+/* Chromium / WebKit */
+::-webkit-scrollbar {
+    width: var(--fi-saas-scrollbar-size);
+    height: var(--fi-saas-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--fi-saas-scrollbar-track);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--fi-saas-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--fi-saas-scrollbar-thumb-hover);
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}

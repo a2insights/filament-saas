@@ -3,6 +3,7 @@
 namespace A2Insights\FilamentSaas;
 
 use A2Insights\FilamentSaas\Commands\FilamentSaasCommand;
+use A2Insights\FilamentSaas\Dashboard\DashboardServiceProvider;
 use A2Insights\FilamentSaas\Enhancements\EnhancementsServiceProvider;
 use A2Insights\FilamentSaas\Features\FeaturesServiceProvider;
 use A2Insights\FilamentSaas\Middleware\MiddlewareServiceProvider;
@@ -42,6 +43,7 @@ class FilamentSaasServiceProvider extends PackageServiceProvider
         $this->app->register(WebhookServiceProvider::class);
         $this->app->register(MarkdownServiceProvider::class);
         $this->app->register(EnhancementsServiceProvider::class);
+        $this->app->register(DashboardServiceProvider::class);
     }
 
     public function configurePackage(Package $package): void
