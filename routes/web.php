@@ -1,6 +1,8 @@
 <?php
 
+use A2Insights\FilamentSaas\Enhancements\Http\Controllers\LocalRuntimeControlController;
 use A2Insights\FilamentSaas\Settings\Settings;
+use A2Insights\FilamentSaas\User\Http\UserPreferenceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('robots.txt', function () {
@@ -28,3 +30,12 @@ Route::get('robots.txt', function () {
     return response("User-agent: *\nDisallow:", 200)
         ->header('Content-Type', 'text/plain');
 });
+
+Route::middleware(['web', 'auth'])->post('/user-preferences/update', [UserPreferenceController::class, 'update'])
+    ->name('user-preferences.update');
+
+if (app()->environment('local')) {
+    Route::middleware(['web'])->post('/_local/runtime-controls/{service}/toggle', [LocalRuntimeControlController::class, 'toggle'])
+        ->whereIn('service', ['schedule', 'horizon'])
+        ->name('filament-saas.local-runtime-controls.toggle');
+}

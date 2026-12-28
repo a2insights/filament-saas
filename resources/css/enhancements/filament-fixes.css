@@ -1,0 +1,20 @@
+/* Filament SaaS CSS Compatibility Fixes */
+
+:root {
+    /* Needed by Filament's sidebar store (sidebar.js) so desktop isn't misdetected as mobile under Tailwind v4 */
+    --breakpoint-lg: 64rem;
+}
+
+/* DateRangePicker dark mode container & input fixes */
+:root.dark div#filtersForm\.date_range\.container {
+    background-color: #09090b !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 0.5rem !important;
+}
+
+:root.dark .fi-input-wrp-content-ctn .fi-input {
+    background-color: transparent !important;
+    color: #f3f4f6 !important;
+    border: none !important;
+    box-shadow: none !important;
+}

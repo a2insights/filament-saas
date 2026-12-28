@@ -1,0 +1,63 @@
+/* Filament Table Navigation Highlight */
+@keyframes fi-nav-row-pulse {
+    0% {
+        background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 26%, transparent);
+    }
+    35% {
+        background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 16%, transparent);
+    }
+    100% {
+        background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 9%, transparent);
+    }
+}
+
+.fi-nav-highlighted-row {
+    position: relative;
+    animation: fi-nav-row-pulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 9%, transparent) !important;
+    transition:
+        background-color 0.4s ease-out,
+        box-shadow 0.4s ease-out;
+}
+
+/* Leading edge accent bar on table cells */
+.fi-nav-highlighted-row > *:first-child {
+    box-shadow: inset 4px 0 0 0 var(--primary-500, #3b82f6) !important;
+}
+
+/* In RTL mode, place the accent bar on the opposite edge */
+[dir='rtl'] .fi-nav-highlighted-row > *:first-child {
+    box-shadow: inset -4px 0 0 0 var(--primary-500, #3b82f6) !important;
+}
+
+/* Ensure cell backgrounds do not cover the highlighted row */
+.fi-nav-highlighted-row > td,
+.fi-nav-highlighted-row > div {
+    background-color: transparent !important;
+}
+
+/* Dark mode styling */
+:is(.dark) .fi-nav-highlighted-row {
+    background-color: color-mix(in srgb, var(--primary-400, #60a5fa) 15%, transparent) !important;
+}
+
+:is(.dark) .fi-nav-highlighted-row > *:first-child {
+    box-shadow: inset 4px 0 0 0 var(--primary-400, #60a5fa) !important;
+}
+
+:is(.dark) [dir='rtl'] .fi-nav-highlighted-row > *:first-child {
+    box-shadow: inset -4px 0 0 0 var(--primary-400, #60a5fa) !important;
+}
+
+/* Styling for card-based/block records */
+div.fi-ta-record.fi-nav-highlighted-row {
+    box-shadow:
+        inset 4px 0 0 0 var(--primary-500, #3b82f6),
+        0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+:is(.dark) div.fi-ta-record.fi-nav-highlighted-row {
+    box-shadow:
+        inset 4px 0 0 0 var(--primary-400, #60a5fa),
+        0 1px 3px 0 rgba(0, 0, 0, 0.3) !important;
+}

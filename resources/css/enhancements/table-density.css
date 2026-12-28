@@ -1,0 +1,363 @@
+/* =========================================== */
+/* === FILAMENT TABLE DENSITY SCALE (XS-LG) == */
+/* =========================================== */
+
+/*
+ * Four reusable table density presets:
+ * - xs: Extra compact (high-density financial/data tables)
+ * - sm: Compact (dense layout minimizing horizontal overflow)
+ * - md: Balanced / medium-compact (airy yet space-efficient)
+ * - lg: Spacious (comfortable spacing close to default Filament)
+ *
+ * Usage:
+ * - In PHP: $table->density('xs' | 'sm' | 'md' | 'lg') or TableDensity enum
+ * - In Layout Editor: data-rm-table-density="xs|sm|md|lg" / .infolist-rm-table-density-*
+ *   Container-level overrides target `.fi-ta` with higher specificity so layout
+ *   settings cleanly override a table's default PHP density when explicitly set.
+ */
+
+.fi-table-density-xs,
+[data-table-density='xs'],
+[data-rm-table-density='xs'] .fi-ta,
+.infolist-rm-table-density-xs .fi-ta {
+    --fi-ta-d-header-py: 0.3rem;
+    --fi-ta-d-header-px: 0.3rem;
+    --fi-ta-d-header-outer-px: 0.45rem;
+    --fi-ta-d-header-font: 0.6875rem;
+    --fi-ta-d-header-line: 1.15;
+    --fi-ta-d-header-sort-gap: 0.125rem;
+    --fi-ta-d-header-icon: 0.75rem;
+
+    --fi-ta-d-cell-py: 0.25rem;
+    --fi-ta-d-cell-px: 0.3rem;
+    --fi-ta-d-cell-outer-px: 0.45rem;
+    --fi-ta-d-cell-font: 0.71875rem;
+    --fi-ta-d-cell-line: 1.2;
+    --fi-ta-d-desc-font: 0.65rem;
+
+    --fi-ta-d-check-py: 0.25rem;
+    --fi-ta-d-check-pe: 0.2rem;
+    --fi-ta-d-check-ps: 0.45rem;
+
+    --fi-ta-d-badge-py: 0.0625rem;
+    --fi-ta-d-badge-px: 0.3rem;
+    --fi-ta-d-badge-font: 0.65rem;
+    --fi-ta-d-badge-gap: 0.15rem;
+    --fi-ta-d-badge-icon: 0.7rem;
+
+    --fi-ta-d-actions-py: 0.2rem;
+    --fi-ta-d-actions-ps: 0.3rem;
+    --fi-ta-d-actions-pe: 0.45rem;
+    --fi-ta-d-actions-gap: 0.3rem;
+    --fi-ta-d-link-font: 0.6875rem;
+    --fi-ta-d-link-gap: 0.15rem;
+    --fi-ta-d-link-icon: 0.75rem;
+    --fi-ta-d-btn-py: 0.125rem;
+    --fi-ta-d-btn-px: 0.35rem;
+    --fi-ta-d-btn-icon-px: 0.2rem;
+    --fi-ta-d-btn-font: 0.6875rem;
+    --fi-ta-d-btn-min-h: 1.35rem;
+    --fi-ta-d-btn-icon: 0.8rem;
+
+    --fi-ta-d-summary-py: 0.25rem;
+    --fi-ta-d-summary-px: 0.3rem;
+    --fi-ta-d-summary-font: 0.6875rem;
+}
+
+.fi-table-density-sm,
+[data-table-density='sm'],
+[data-rm-table-density='sm'] .fi-ta,
+.infolist-rm-table-density-sm .fi-ta {
+    --fi-ta-d-header-py: 0.4rem;
+    --fi-ta-d-header-px: 0.35rem;
+    --fi-ta-d-header-outer-px: 0.55rem;
+    --fi-ta-d-header-font: 0.7rem;
+    --fi-ta-d-header-line: 1.2;
+    --fi-ta-d-header-sort-gap: 0.125rem;
+    --fi-ta-d-header-icon: 0.8125rem;
+
+    --fi-ta-d-cell-py: 0.375rem;
+    --fi-ta-d-cell-px: 0.35rem;
+    --fi-ta-d-cell-outer-px: 0.55rem;
+    --fi-ta-d-cell-font: 0.75rem;
+    --fi-ta-d-cell-line: 1.25;
+    --fi-ta-d-desc-font: 0.6875rem;
+
+    --fi-ta-d-check-py: 0.35rem;
+    --fi-ta-d-check-pe: 0.25rem;
+    --fi-ta-d-check-ps: 0.55rem;
+
+    --fi-ta-d-badge-py: 0.1rem;
+    --fi-ta-d-badge-px: 0.35rem;
+    --fi-ta-d-badge-font: 0.6875rem;
+    --fi-ta-d-badge-gap: 0.175rem;
+    --fi-ta-d-badge-icon: 0.75rem;
+
+    --fi-ta-d-actions-py: 0.3rem;
+    --fi-ta-d-actions-ps: 0.35rem;
+    --fi-ta-d-actions-pe: 0.55rem;
+    --fi-ta-d-actions-gap: 0.375rem;
+    --fi-ta-d-link-font: 0.725rem;
+    --fi-ta-d-link-gap: 0.175rem;
+    --fi-ta-d-link-icon: 0.8125rem;
+    --fi-ta-d-btn-py: 0.175rem;
+    --fi-ta-d-btn-px: 0.45rem;
+    --fi-ta-d-btn-icon-px: 0.25rem;
+    --fi-ta-d-btn-font: 0.725rem;
+    --fi-ta-d-btn-min-h: 1.5rem;
+    --fi-ta-d-btn-icon: 0.875rem;
+
+    --fi-ta-d-summary-py: 0.375rem;
+    --fi-ta-d-summary-px: 0.35rem;
+    --fi-ta-d-summary-font: 0.725rem;
+}
+
+.fi-table-density-md,
+[data-table-density='md'],
+[data-rm-table-density='md'] .fi-ta,
+.infolist-rm-table-density-md .fi-ta {
+    --fi-ta-d-header-py: 0.5rem;
+    --fi-ta-d-header-px: 0.4rem;
+    --fi-ta-d-header-outer-px: 0.65rem;
+    --fi-ta-d-header-font: 0.75rem;
+    --fi-ta-d-header-line: 1.2;
+    --fi-ta-d-header-sort-gap: 0.175rem;
+    --fi-ta-d-header-icon: 0.875rem;
+
+    --fi-ta-d-cell-py: 0.5rem;
+    --fi-ta-d-cell-px: 0.4rem;
+    --fi-ta-d-cell-outer-px: 0.65rem;
+    --fi-ta-d-cell-font: 0.8125rem;
+    --fi-ta-d-cell-line: 1.3;
+    --fi-ta-d-desc-font: 0.725rem;
+
+    --fi-ta-d-check-py: 0.475rem;
+    --fi-ta-d-check-pe: 0.25rem;
+    --fi-ta-d-check-ps: 0.65rem;
+
+    --fi-ta-d-badge-py: 0.15rem;
+    --fi-ta-d-badge-px: 0.425rem;
+    --fi-ta-d-badge-font: 0.725rem;
+    --fi-ta-d-badge-gap: 0.2rem;
+    --fi-ta-d-badge-icon: 0.8125rem;
+
+    --fi-ta-d-actions-py: 0.425rem;
+    --fi-ta-d-actions-ps: 0.4rem;
+    --fi-ta-d-actions-pe: 0.65rem;
+    --fi-ta-d-actions-gap: 0.45rem;
+    --fi-ta-d-link-font: 0.78125rem;
+    --fi-ta-d-link-gap: 0.2rem;
+    --fi-ta-d-link-icon: 0.875rem;
+    --fi-ta-d-btn-py: 0.2rem;
+    --fi-ta-d-btn-px: 0.5rem;
+    --fi-ta-d-btn-icon-px: 0.275rem;
+    --fi-ta-d-btn-font: 0.78125rem;
+    --fi-ta-d-btn-min-h: 1.65rem;
+    --fi-ta-d-btn-icon: 0.9375rem;
+
+    --fi-ta-d-summary-py: 0.475rem;
+    --fi-ta-d-summary-px: 0.4rem;
+    --fi-ta-d-summary-font: 0.78125rem;
+}
+
+.fi-table-density-lg,
+[data-table-density='lg'],
+[data-rm-table-density='lg'] .fi-ta,
+.infolist-rm-table-density-lg .fi-ta {
+    --fi-ta-d-header-py: 0.85rem;
+    --fi-ta-d-header-px: 0.75rem;
+    --fi-ta-d-header-outer-px: 1.25rem;
+    --fi-ta-d-header-font: 0.875rem;
+    --fi-ta-d-header-line: 1.35;
+    --fi-ta-d-header-sort-gap: 0.25rem;
+    --fi-ta-d-header-icon: 1rem;
+
+    --fi-ta-d-cell-py: 0.95rem;
+    --fi-ta-d-cell-px: 0.75rem;
+    --fi-ta-d-cell-outer-px: 1.25rem;
+    --fi-ta-d-cell-font: 0.875rem;
+    --fi-ta-d-cell-line: 1.5;
+    --fi-ta-d-desc-font: 0.8125rem;
+
+    --fi-ta-d-check-py: 0.95rem;
+    --fi-ta-d-check-pe: 0.65rem;
+    --fi-ta-d-check-ps: 1.25rem;
+
+    --fi-ta-d-badge-py: 0.2rem;
+    --fi-ta-d-badge-px: 0.55rem;
+    --fi-ta-d-badge-font: 0.75rem;
+    --fi-ta-d-badge-gap: 0.25rem;
+    --fi-ta-d-badge-icon: 0.875rem;
+
+    --fi-ta-d-actions-py: 0.85rem;
+    --fi-ta-d-actions-ps: 0.75rem;
+    --fi-ta-d-actions-pe: 1.25rem;
+    --fi-ta-d-actions-gap: 0.75rem;
+    --fi-ta-d-link-font: 0.875rem;
+    --fi-ta-d-link-gap: 0.3rem;
+    --fi-ta-d-link-icon: 1rem;
+    --fi-ta-d-btn-py: 0.4rem;
+    --fi-ta-d-btn-px: 0.75rem;
+    --fi-ta-d-btn-icon-px: 0.45rem;
+    --fi-ta-d-btn-font: 0.875rem;
+    --fi-ta-d-btn-min-h: 2.125rem;
+    --fi-ta-d-btn-icon: 1rem;
+
+    --fi-ta-d-summary-py: 0.9rem;
+    --fi-ta-d-summary-px: 0.75rem;
+    --fi-ta-d-summary-font: 0.875rem;
+}
+
+/* Structural bindings shared across all 4 table densities */
+:is(
+    .fi-table-density-xs,
+    .fi-table-density-sm,
+    .fi-table-density-md,
+    .fi-table-density-lg,
+    [data-table-density='xs'],
+    [data-table-density='sm'],
+    [data-table-density='md'],
+    [data-table-density='lg'],
+    [data-rm-table-density='xs'],
+    [data-rm-table-density='sm'],
+    [data-rm-table-density='md'],
+    [data-rm-table-density='lg'],
+    .infolist-rm-table-density-xs,
+    .infolist-rm-table-density-sm,
+    .infolist-rm-table-density-md,
+    .infolist-rm-table-density-lg
+) {
+    & .fi-ta-header-cell {
+        padding: var(--fi-ta-d-header-py) var(--fi-ta-d-header-px) !important;
+        font-size: var(--fi-ta-d-header-font) !important;
+        font-weight: 600 !important;
+        line-height: var(--fi-ta-d-header-line) !important;
+    }
+
+    & .fi-ta-header-cell:first-child {
+        padding-inline-start: var(--fi-ta-d-header-outer-px) !important;
+    }
+
+    & .fi-ta-header-cell .fi-ta-header-cell-sort-btn {
+        gap: var(--fi-ta-d-header-sort-gap) !important;
+        line-height: var(--fi-ta-d-header-line) !important;
+    }
+
+    & .fi-ta-header-cell .fi-icon {
+        width: var(--fi-ta-d-header-icon) !important;
+        height: var(--fi-ta-d-header-icon) !important;
+    }
+
+    & .fi-ta-selection-cell {
+        padding: var(--fi-ta-d-check-py) var(--fi-ta-d-check-pe) var(--fi-ta-d-check-py)
+            var(--fi-ta-d-check-ps) !important;
+    }
+
+    &
+        .fi-ta-cell:not(.fi-ta-selection-cell):not(:has(.fi-ta-actions)):not(
+            .fi-ta-summary-row-heading-cell
+        ) {
+        padding: 0 !important;
+    }
+
+    &
+        .fi-ta-cell:not(.fi-ta-selection-cell):not(:has(.fi-ta-actions)):not(
+            .fi-ta-summary-row-heading-cell
+        ):first-child {
+        padding-inline-start: calc(
+            var(--fi-ta-d-cell-outer-px) - var(--fi-ta-d-cell-px)
+        ) !important;
+    }
+
+    &
+        :is(
+            .fi-ta-text,
+            .fi-ta-icon,
+            .fi-ta-image,
+            .fi-ta-color,
+            .fi-ta-checkbox,
+            .fi-ta-select,
+            .fi-ta-text-input,
+            .fi-ta-toggle
+        ):not(.fi-inline) {
+        padding: var(--fi-ta-d-cell-py) var(--fi-ta-d-cell-px) !important;
+    }
+
+    & .fi-ta-text-item {
+        font-size: var(--fi-ta-d-cell-font) !important;
+        line-height: var(--fi-ta-d-cell-line) !important;
+    }
+
+    & .fi-ta-text-description {
+        font-size: var(--fi-ta-d-desc-font) !important;
+        line-height: 1.2 !important;
+    }
+
+    & .fi-ta-cell .fi-badge {
+        padding: var(--fi-ta-d-badge-py) var(--fi-ta-d-badge-px) !important;
+        font-size: var(--fi-ta-d-badge-font) !important;
+        line-height: 1.15 !important;
+        gap: var(--fi-ta-d-badge-gap) !important;
+    }
+
+    & .fi-ta-cell .fi-badge .fi-icon {
+        width: var(--fi-ta-d-badge-icon) !important;
+        height: var(--fi-ta-d-badge-icon) !important;
+    }
+
+    & .fi-ta-cell:has(.fi-ta-actions) {
+        padding: var(--fi-ta-d-actions-py) var(--fi-ta-d-actions-pe) var(--fi-ta-d-actions-py)
+            var(--fi-ta-d-actions-ps) !important;
+    }
+
+    & .fi-ta-actions {
+        gap: var(--fi-ta-d-actions-gap) !important;
+    }
+
+    & .fi-ta-actions .fi-link {
+        font-size: var(--fi-ta-d-link-font) !important;
+        line-height: 1.15 !important;
+        gap: var(--fi-ta-d-link-gap) !important;
+    }
+
+    & .fi-ta-actions .fi-link .fi-icon {
+        width: var(--fi-ta-d-link-icon) !important;
+        height: var(--fi-ta-d-link-icon) !important;
+    }
+
+    & .fi-ta-actions .fi-btn {
+        padding: var(--fi-ta-d-btn-py) var(--fi-ta-d-btn-px) !important;
+        font-size: var(--fi-ta-d-btn-font) !important;
+        line-height: 1.1 !important;
+        min-height: var(--fi-ta-d-btn-min-h) !important;
+        border-radius: 0.375rem !important;
+    }
+
+    & .fi-ta-actions .fi-btn:has(> .fi-sr-only),
+    & .fi-ta-actions .fi-ac-btn-group:has(.fi-sr-only) {
+        padding-inline: var(--fi-ta-d-btn-icon-px) !important;
+        min-width: var(--fi-ta-d-btn-min-h) !important;
+    }
+
+    & .fi-ta-actions .fi-btn .fi-icon {
+        width: var(--fi-ta-d-btn-icon) !important;
+        height: var(--fi-ta-d-btn-icon) !important;
+    }
+
+    & .fi-ta-summary-row-heading-cell {
+        padding: var(--fi-ta-d-summary-py) var(--fi-ta-d-summary-px) !important;
+        font-size: var(--fi-ta-d-summary-font) !important;
+        line-height: 1.2 !important;
+    }
+
+    & .fi-ta-summary-row-heading-cell:first-child {
+        padding-inline-start: var(--fi-ta-d-cell-outer-px) !important;
+    }
+
+    & .fi-ta-text-summary {
+        padding: var(--fi-ta-d-summary-py) var(--fi-ta-d-summary-px) !important;
+        font-size: var(--fi-ta-d-summary-font) !important;
+        line-height: 1.2 !important;
+        gap: 0.0625rem !important;
+    }
+}
