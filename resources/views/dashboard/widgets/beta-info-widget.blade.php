@@ -12,17 +12,17 @@
 
 <x-filament-widgets::widget class="fi-beta-info-widget">
     <div
-        class="relative overflow-hidden rounded-xl border border-indigo-500/20 bg-gradient-to-br from-indigo-50/70 via-white/90 to-purple-50/70 p-3.5 shadow-xs backdrop-blur-xs transition-all sm:p-4 dark:border-indigo-400/20 dark:from-indigo-950/40 dark:via-gray-900/90 dark:to-purple-950/40"
+        class="relative overflow-hidden rounded-xl border border-primary-500/20 bg-gradient-to-br from-primary-50/70 via-white/90 to-primary-100/50 p-3.5 shadow-xs backdrop-blur-xs transition-all sm:p-4 dark:border-primary-400/20 dark:from-primary-950/40 dark:via-gray-900/90 dark:to-primary-900/30"
     >
         {{-- Accent stripe on left --}}
         <div
-            class="via-primary-500 absolute top-0 bottom-0 left-0 w-1.5 bg-gradient-to-b from-indigo-500 to-purple-600"
+            class="absolute top-0 bottom-0 left-0 w-1.5 bg-gradient-to-b from-primary-400 via-primary-500 to-primary-700"
         ></div>
 
         <div class="flex items-center justify-between gap-3 pl-2 sm:gap-4">
             <div class="flex min-w-0 items-center gap-3">
                 <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white shadow-sm shadow-indigo-500/25 sm:h-10 sm:w-10"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-primary-600 to-primary-500 text-white shadow-sm shadow-primary-500/25 sm:h-10 sm:w-10"
                 >
                     <x-filament::icon :icon="$icon" class="h-5 w-5" />
                 </div>
@@ -37,7 +37,7 @@
 
                         @if (filled($version))
                             <span
-                                class="inline-flex items-center rounded-full border border-indigo-200/60 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:border-indigo-800/40 dark:bg-indigo-950/60 dark:text-indigo-300"
+                                class="inline-flex items-center rounded-full border border-primary-200/60 bg-primary-50 px-2 py-0.5 text-[10px] font-semibold text-primary-700 dark:border-primary-800/40 dark:bg-primary-950/60 dark:text-primary-300"
                             >
                                 {{ $version }}
                             </span>
@@ -70,7 +70,7 @@
                     >
                         <x-filament::icon
                             icon="heroicon-o-book-open"
-                            class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400"
+                            class="h-3.5 w-3.5 text-primary-600 dark:text-primary-400"
                         />
                         <span class="hidden sm:inline">{{ $linkText }}</span>
                     </a>

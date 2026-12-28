@@ -163,7 +163,7 @@ class DashboardPlugin implements Plugin
                 $gridPlugin = $gridPluginClass::make()
                     ->columns($this->widgetGridColumns)
                     ->templates($this->widgetGridTemplates)
-                    ->canViewWidget(static fn (): bool => true)
+                    ->canViewWidget(static fn (string $widget): bool => ! method_exists($widget, 'canView') || (bool) $widget::canView())
                     ->canCustomize(static fn (): bool => true)
                     ->canShareTemplates(static fn (): bool => true)
                     ->canManageDefaults(static fn (): bool => true);

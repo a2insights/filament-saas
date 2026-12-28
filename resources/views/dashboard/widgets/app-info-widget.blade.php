@@ -11,16 +11,16 @@
 
 <x-filament-widgets::widget class="fi-app-info-widget">
     <div
-        class="@container relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 via-primary-600 to-violet-700 shadow-lg shadow-primary-600/20 ring-1 ring-primary-500/30 dark:from-primary-700 dark:via-primary-800 dark:to-violet-900 dark:shadow-black/30 dark:ring-white/10"
+        class="@container relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 shadow-lg shadow-primary-600/20 ring-1 ring-primary-500/30 dark:from-primary-700 dark:via-primary-800 dark:to-primary-950 dark:shadow-black/30 dark:ring-white/10"
     >
         <div
             class="pointer-events-none absolute -top-20 -right-10 h-52 w-52 rounded-full border-[26px] border-white/10"
         ></div>
         <div
-            class="pointer-events-none absolute -bottom-16 left-1/4 h-44 w-44 rounded-full bg-fuchsia-400/25 blur-3xl"
+            class="pointer-events-none absolute -bottom-16 left-1/4 h-44 w-44 rounded-full bg-white/15 blur-3xl"
         ></div>
         <div
-            class="pointer-events-none absolute top-1/2 -left-10 h-32 w-32 -translate-y-1/2 rounded-full bg-sky-300/20 blur-2xl"
+            class="pointer-events-none absolute top-1/2 -left-10 h-32 w-32 -translate-y-1/2 rounded-full bg-primary-300/20 blur-2xl"
         ></div>
 
         <div

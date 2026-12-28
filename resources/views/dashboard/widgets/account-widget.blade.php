@@ -10,13 +10,13 @@
 @endphp
 
 <x-filament-widgets::widget class="fi-account-widget">
-    <div class="relative h-full overflow-hidden rounded-xl bg-gradient-to-r from-white via-white to-primary-50/70 shadow-sm ring-1 ring-gray-950/5 dark:from-gray-900 dark:via-gray-900 dark:to-primary-950/40 dark:ring-white/10">
+    <div class="relative h-full overflow-hidden rounded-xl bg-gradient-to-r from-white via-white to-primary-50/60 shadow-sm ring-1 ring-gray-950/5 dark:from-gray-900 dark:via-gray-900 dark:to-primary-950/30 dark:ring-white/10">
         <div class="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-primary-500/10 blur-2xl dark:bg-primary-400/10"></div>
-        <div class="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary-500 via-indigo-500 to-violet-500"></div>
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary-400 via-primary-500 to-primary-700"></div>
 
         <div class="relative flex h-full items-center gap-3.5 px-4 py-4 sm:gap-4 sm:px-6">
             <div class="relative shrink-0">
-                <div class="rounded-full bg-gradient-to-br from-primary-500 via-indigo-500 to-violet-600 p-[2px] shadow-md shadow-primary-500/20">
+                <div class="rounded-full bg-gradient-to-br from-primary-500 to-primary-700 p-[2px] shadow-md shadow-primary-500/20">
                     @if ($avatarUrl)
                         <img
                             src="{{ $avatarUrl }}"
@@ -25,7 +25,7 @@
                             class="h-14 w-14 rounded-full border-2 border-white object-cover dark:border-gray-900"
                         />
                     @else
-                        <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-primary-500 via-indigo-500 to-violet-600 text-lg font-bold text-white dark:border-gray-900">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-primary-500 to-primary-700 text-lg font-bold text-white dark:border-gray-900">
                             {{ $initials }}
                         </div>
                     @endif
